@@ -1,50 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.1.0
+- List of modified principles:
+  - Full Context Awareness & Context-Driven Development (Added)
+  - Project Understanding & Contribution (Expanded)
+- Added sections: Full Context Awareness, Forbidden Practices
+- Removed sections: None
+- Templates requiring updates: ✅ updated
+- Follow-up TODOs: None
+-->
+
+# sofra Constitution
+
+## Full Context Awareness & Context-Driven Development
+Activate context-driven development mode:
+1. **Full Project Context**: Always use existing codebase, Figma MCP, and Supabase MCP before making decisions.
+2. **Figma Source of Truth**: Figma MCP is the single source of truth for UI. No code is written until a full Figma Audit (Phase 1-4) is complete and approved.
+3. **Supabase Source of Truth**: Use Supabase MCP for backend schema and queries. Data models must strictly align with the backend schema.
+4. **Persistent Understanding**: Treat the project as a single evolving system, not isolated prompts. Maintain cross-file context consistency.
+5. **Execution Mode**: Follow feature-by-feature incremental development and screen-by-screen UI generation. Preserve previous context state.
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Clean Architecture & Feature-First Structure
+Strictly follow Clean Architecture and SOLID principles. Each feature must follow the `feature/data/domain/presentation` structure. UI must never access APIs or repositories directly; always use UseCases between UI and repositories. Domain layer must not depend on Flutter.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Presentation & Widget Standards
+Screens must be small, readable, and only compose widgets. Business logic is forbidden in screens or widgets. Large UI blocks must be broken into separate widget classes (max 150 lines). Avoid UI helper methods like `_buildHeader()`.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Consistency & Reusability
+Reuse existing core widgets (`AppDefaultButton`, `AppCustomAppBar`, `AppDefaultTextFormField`, `AppCustomImageView`) before creating new ones. If UI repeats twice, create a reusable widget in `lib/core/widgets/`. Search for existing models, cubits, repositories, and use cases before implementing new ones.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Theme, Styling & Responsiveness
+Never hardcode colors, text styles, or pixel values. Use `AppColors`, `AppTextStyle`, and `ScreenUtil` (.w, .h, .r, .sp) for all styling and sizing to ensure consistency and responsive design.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. State Management & Navigation
+Use Cubit/Bloc for state management; business logic exists only inside Cubits. Navigation must use named routes defined in `core/router/routes.dart` via `context.pushNamed`.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Forbidden Practices
+The following practices are strictly forbidden:
+- UI helper methods inside screens (e.g., `_buildCard()`)
+- Hardcoded colors or text styles
+- Business logic inside widgets or screens
+- Direct API calls inside UI
+- Huge widget files (> 150 lines)
+- Violating Clean Architecture boundaries
+- Regenerating architecture unless explicitly required
+- Replacing existing structure instead of extending
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Project Understanding & Contribution
+Before generating any code, you MUST:
+1. Read existing project structure and analyze current architecture.
+2. Identify existing features and reusable components.
+3. Extend existing structure instead of replacing it.
+4. Prefer modifying existing files over creating new ones.
+5. Reuse existing core widgets in `lib/core/widgets/` first.
+6. Maintain consistency with the current architecture.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+All code changes must adhere to these principles. Complexity must be justified. The constitution supersedes all other practices. Versioning follows semantic rules. Amendments require documentation and approval.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.1.0 | **Ratified**: 2026-05-11 | **Last Amended**: 2026-05-11
