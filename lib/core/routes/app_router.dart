@@ -3,6 +3,7 @@ import 'routes.dart';
 import '../../features/splash/splash_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/home/views/home_screen.dart';
+import '../../features/auth/presentation/screens/login_screen.dart';
 
 /// Application Router
 class AppRouter {
@@ -16,6 +17,8 @@ class AppRouter {
         return _buildRoute(const OnboardingScreen(), settings);
       case Routes.home:
         return _buildRoute(const HomeScreen(), settings);
+      case Routes.login:
+        return _buildRoute(const LoginScreen(), settings);
       default:
         return _buildRoute(
           Scaffold(

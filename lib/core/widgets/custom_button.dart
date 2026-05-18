@@ -7,6 +7,7 @@ class CustomButton extends StatelessWidget {
   final bool isLoading;
   final bool isOutlined;
   final Color? color;
+  final Color? textColor;
   final double? width;
   final double height;
   final double borderRadius;
@@ -18,6 +19,7 @@ class CustomButton extends StatelessWidget {
     this.isLoading = false,
     this.isOutlined = false,
     this.color,
+    this.textColor,
     this.width,
     this.height = 56,
     this.borderRadius = 16,
@@ -33,6 +35,7 @@ class CustomButton extends StatelessWidget {
               onPressed: isLoading ? null : onPressed,
               style: OutlinedButton.styleFrom(
                 side: BorderSide(color: color ?? AppColors.primary, width: 2),
+                foregroundColor: color ?? AppColors.primary,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(borderRadius),
                 ),
@@ -43,7 +46,7 @@ class CustomButton extends StatelessWidget {
               onPressed: isLoading ? null : onPressed,
               style: ElevatedButton.styleFrom(
                 backgroundColor: color ?? AppColors.primary,
-                foregroundColor: AppColors.primary,
+                foregroundColor: textColor ?? Colors.white,
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(borderRadius),
                 ),
@@ -57,11 +60,11 @@ class CustomButton extends StatelessWidget {
 
   Widget _buildChild() {
     if (isLoading) {
-      return const SizedBox(
+      return SizedBox(
         width: 24,
         height: 24,
         child: CircularProgressIndicator(
-          color: AppColors.primary,
+          color: textColor ?? Colors.white,
           strokeWidth: 2.5,
         ),
       );
@@ -71,7 +74,7 @@ class CustomButton extends StatelessWidget {
       style: TextStyle(
         fontSize: 18,
         fontWeight: FontWeight.w900,
-        color: AppColors.primary,
+        color: textColor ?? Colors.white,
       ),
     );
   }

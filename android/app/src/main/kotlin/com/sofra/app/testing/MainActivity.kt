@@ -1,4 +1,4 @@
-package com.example.sofra
+package com.sofra.app.testing
 
 import io.flutter.embedding.android.FlutterActivity
 

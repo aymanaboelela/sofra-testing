@@ -18,9 +18,11 @@ class AppColors {
   static const Color accent = Color(0xFFF093FB);
   static const Color accentDark = Color(0xFFE080E8);
   static const Color accentLight = Color(0xFFFFB3FF);
+  static const Color orange = Color(0xFFF2994A);
+  static const Color socialBackground = Color(0xFFF0F4F8);
 
   // Background Colors
-  static const Color background = Color(0xFFF8F9FA);
+  static const Color background = Color(0xFFFFFFFF);
   static const Color backgroundDark = Color(0xFF1A1A2E);
   static const Color surface = Color(0xFFFFFFFF);
   static const Color surfaceDark = Color(0xFF16213E);

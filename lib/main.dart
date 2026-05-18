@@ -7,6 +7,7 @@ import 'core/theme/app_theme.dart';
 import 'core/di/injection_container.dart' as di;
 import 'core/localization/localization_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'core/theme/colors.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -46,14 +47,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ScreenUtilInit(
-      designSize: const Size(375, 812),
+      designSize: const Size(375, 785.27),
       minTextAdapt: true,
       splitScreenMode: true,
       builder: (context, child) {
         return MaterialApp(
-          title: 'Flutter Forge App',
+          title: 'sofra app ',
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.lightTheme,
+          theme: AppTheme.lightTheme.copyWith(
+            scaffoldBackgroundColor: AppColors.background,
+          ),
           darkTheme: AppTheme.darkTheme,
           themeMode: ThemeMode.system,
           initialRoute: Routes.splash,
